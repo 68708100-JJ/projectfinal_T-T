@@ -1,6 +1,6 @@
 <?php
 
-include 'condb.php';
+include 'final.php';
 
 $data = json_decode(file_get_contents("php://input"), true);
 

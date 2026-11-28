@@ -90,12 +90,12 @@
 import { ref, onMounted } from "vue";
 
 export default {
-  name: "EmployeeList",
+  name: "EmployeesList",
   setup() {
     const employees = ref([]);
     const loading = ref(true);
     const error = ref(null);
-    const editEmployee = ref({});
+    const editEmployees = ref({});
     const isEditMode = ref(false);
     let editModal = null;
 
@@ -125,7 +125,7 @@ export default {
     // ✅ เปิด Modal เพิ่มพนักงานใหม่
     const openAddModal = () => {
       isEditMode.value = false;
-      editEmployee.value = {
+      editEmployees.value = {
         firstName: "",
         lastName: "",
         phone: "",
@@ -136,9 +136,9 @@ export default {
     };
 
     // ✅ เปิด Modal แก้ไขพนักงาน
-    const openEditModal = (employee) => {
+    const openEditModal = (employees) => {
       isEditMode.value = true;
-      editEmployee.value = { ...employee, password: "" };
+      editEmployees.value = { ...employees, password: "" };
       editModal.show();
     };
 
@@ -169,7 +169,7 @@ export default {
     };
 
     // ✅ ลบพนักงาน
-    const deleteEmployee = async (id) => {
+    const deleteEmployees = async (id) => {
       if (!confirm("คุณต้องการลบข้อมูลนี้ใช่หรือไม่?")) return;
       try {
         const response = await fetch("http://localhost/week7/php_api/employee_crud.php", {
@@ -197,8 +197,8 @@ export default {
       isEditMode,
       openAddModal,
       openEditModal,
-      saveEmployee,
-      deleteEmployee
+      saveEmployees,
+      deleteEmployees
     };
   }
 };

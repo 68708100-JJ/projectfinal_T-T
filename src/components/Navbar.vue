@@ -16,19 +16,10 @@
             <router-link class="nav-link" to="/">Home</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link" to="/ACC">Customer_crud</router-link>
-          </li>
-           
-
-          <li class="nav-item">
-            <router-link class="nav-link" to="/contacts">Contacts</router-link>
-          </li>
-          
-          <li class="nav-item">
             <router-link class="nav-link" to="/PDED">Products</router-link>
           </li>
-           <li class="nav-item">
-            <router-link class="nav-link" to="/ASED">Assets</router-link>
+          <li class="nav-item">
+            <router-link class="nav-link" to="/AEP">Employees</router-link>
           </li>
           
          <li class="nav-item dropdown">
@@ -38,7 +29,7 @@
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/ACC">Customer_crud</a></li>
             <li><a class="dropdown-item" href="/AEP">Employee_crud</a></li>
-            <li><a class="dropdown-item" href="#">Logout</a></li>
+            <li><a class="dropdown-item" href="/shpo">Logout</a></li>
           </ul>
         </li>
            <li class="nav-item">

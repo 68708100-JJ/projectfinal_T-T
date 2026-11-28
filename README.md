@@ -5,7 +5,7 @@
 npm install
 ```
 
-Import `database/contacts.sql` into the `db_shop` MySQL database before using the Contacts page.
+Import `database/contacts.sql` into the `final_db` MySQL database before using the Contacts page.
 
 ### Compiles and hot-reloads for development
 ```

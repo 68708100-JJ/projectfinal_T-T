@@ -1,5 +1,5 @@
 <?php
-include 'condb.php';
+include 'final.php';
 header("Content-Type: application/json; charset=UTF-8");
 
 if ($_SERVER['REQUEST_METHOD'] === "OPTIONS") {
@@ -18,7 +18,7 @@ function respond($success, $message, $data = null, $status = 200)
     exit;
 }
 
-function getEmployeeId($data)
+function getEmployeesId($data)
 {
     $value = $data["emp_id"] ?? null;
     if ((!is_string($value) && !is_int($value)) || !ctype_digit((string) $value)) {
@@ -35,7 +35,7 @@ try {
     if ($method === "GET") {
         $stmt = $conn->query(
             "SELECT emp AS emp_id, firstName, lastName, phone, username
-             FROM employee ORDER BY emp DESC"
+             FROM employees ORDER BY emp DESC"
         );
         echo json_encode([
             "success" => true,
@@ -58,7 +58,7 @@ try {
         }
 
         $stmt = $conn->prepare(
-            "INSERT INTO employee (firstName, lastName, phone, username, password)
+            "INSERT INTO employees (firstName, lastName, phone, username, password)
              VALUES (:firstName, :lastName, :phone, :username, :password)"
         );
         $stmt->execute([
@@ -72,7 +72,7 @@ try {
     }
 
     if ($method === "PUT") {
-        $emp_id = getEmployeeId($data);
+        $emp_id = getEmployeesId($data);
         if ($emp_id === null) {
             respond(false, "ไม่พบค่า emp_id", null, 400);
         }
@@ -84,13 +84,13 @@ try {
 
         if (!empty($data["password"])) {
             $stmt = $conn->prepare(
-                "UPDATE employee SET firstName = :firstName, lastName = :lastName,
+                "UPDATE employees SET firstName = :firstName, lastName = :lastName,
                      phone = :phone, username = :username, password = :password WHERE emp = :id"
             );
             $stmt->bindValue(":password", password_hash($data["password"], PASSWORD_DEFAULT));
         } else {
             $stmt = $conn->prepare(
-                "UPDATE employee SET firstName = :firstName, lastName = :lastName,
+                "UPDATE employees SET firstName = :firstName, lastName = :lastName,
                      phone = :phone, username = :username WHERE emp = :id"
             );
         }
@@ -104,12 +104,12 @@ try {
     }
 
     if ($method === "DELETE") {
-        $emp_id = getEmployeeId($data);
+        $emp_id = getEmployeesId($data);
         if ($emp_id === null) {
             respond(false, "ไม่พบค่า emp_id", null, 400);
         }
 
-        $stmt = $conn->prepare("DELETE FROM employee WHERE emp = :id");
+        $stmt = $conn->prepare("DELETE FROM employees WHERE emp = :id");
         $stmt->bindValue(":id", $emp_id, PDO::PARAM_INT);
         $stmt->execute();
         if ($stmt->rowCount() === 0) {
